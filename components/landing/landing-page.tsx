@@ -1,32 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Search, Star } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import type { LandingData, LandingRow } from "@/lib/landing";
+import type { LandingData } from "@/lib/landing";
 import "./landing.css";
 
 const NF = new Intl.NumberFormat("en-US");
 
-const TABS = [
-  {
-    label: "All software",
-    title: "The whole table",
-    body: "Every repository the directory holds, ordered by the stars it carries today.",
-  },
-  {
-    label: "Trending",
-    title: "Still being pushed",
-    body: "Ten thousand stars or more, and a push in the last ninety days. Big and alive.",
-  },
-  {
-    label: "Docker / Self-host",
-    title: "Runs on your box",
-    body: "Docker and self-hosting topics only, for the software you run on hardware you own.",
-  },
-];
+function formatRepoScale(total: number): string {
+  if (total < 1_000) return NF.format(total);
+  return `${NF.format(Math.floor(total / 1_000) * 1_000)}+`;
+}
 
 const STEPS = [
   {
@@ -54,28 +39,13 @@ interface LandingPageProps {
 }
 
 export function LandingPage({ data }: LandingPageProps) {
-  const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
-  const parallaxRef = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
-  const [query, setQuery] = useState("");
-  const [tab, setTab] = useState(0);
   const [thresholdIndex, setThresholdIndex] = useState(4);
 
-  const rows = data?.rows ?? [];
   const thresholds = data?.thresholds ?? [];
   const categories = data?.categories ?? [];
-  const showcase: LandingRow[] = data?.showcase ?? [];
 
-  const filteredRows = query.trim()
-    ? rows.filter((row) =>
-        `${row.name} ${row.description} ${row.language ?? ""} ${row.license ?? ""} ${row.topics.join(" ")}`
-          .toLowerCase()
-          .includes(query.trim().toLowerCase())
-      )
-    : rows;
-
-  const activeRow = showcase[tab] ?? showcase[0] ?? null;
   const threshold = thresholds[thresholdIndex] ?? thresholds[0] ?? null;
 
   useEffect(() => {
@@ -103,44 +73,10 @@ export function LandingPage({ data }: LandingPageProps) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const element = parallaxRef.current;
-      if (!element) return;
-      const rect = element.getBoundingClientRect();
-      const progress = Math.min(
-        Math.max((window.innerHeight - rect.top) / (window.innerHeight + rect.height), 0),
-        1
-      );
-      element.style.setProperty("--drift", `${(progress - 0.5) * 44}px`);
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  function submitSearch(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = query.trim().slice(0, 80);
-    router.push(trimmed ? `/directory?q=${encodeURIComponent(trimmed)}` : "/directory");
-  }
-
   return (
     <div className={`landing ${live ? "is-live" : ""}`} ref={rootRef}>
       <section className="hero">
-        <div className="wrap">
+        <div className="hero-frame">
           <nav className="hero-nav" aria-label="Main">
             <Link href="/" className="brand">
               <Mark />
@@ -155,163 +91,72 @@ export function LandingPage({ data }: LandingPageProps) {
                 href="https://github.com/Shyamkumar20/Control-Alt"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-hide="sm"
               >
                 GitHub
               </a>
               <ThemeToggle />
+              <Link href="/directory" className="nav-cta" data-hide="sm">
+                Browse directory
+                <ArrowIcon />
+              </Link>
             </div>
           </nav>
 
-          <div className="hero-copy">
-            <h1>
-              Every tool
-              <br />
-              is a real repo
-            </h1>
-            <p>Open-source software, ranked by the stars GitHub reports.</p>
-            <Link href="/directory" className="hero-cta">
-              Open the directory
-              <ArrowIcon />
-            </Link>
+          <div className="hero-wordmark" aria-hidden="true">
+            CONTROLALT
           </div>
-        </div>
 
-        <div className="wrap">
-          {data ? (
-            <div className="hero-count">
-              <strong>{NF.format(data.total)}</strong>
-              <span>repositories indexed</span>
+          <div className="hero-scene">
+            <div className="hero-orb-wrap" aria-hidden="true">
+              <div className="hero-orb">
+                <span className="hero-orb__ring hero-orb__ring--one" />
+                <span className="hero-orb__ring hero-orb__ring--two" />
+                <span className="hero-orb__ring hero-orb__ring--three" />
+                <span className="hero-orb__node hero-orb__node--one" />
+                <span className="hero-orb__node hero-orb__node--two" />
+                <span className="hero-orb__node hero-orb__node--three" />
+              </div>
             </div>
-          ) : null}
-        </div>
+          </div>
 
-        <div className="stage-shutter">
-            <div className="stage">
-              <div className="frag-parallax" ref={parallaxRef}>
-                <div className="hero-frag" data-ui>
-                  <form onSubmit={submitSearch} role="search">
-                    <div className="hero-frag__field">
-                      <Search aria-hidden="true" />
-                      <input
-                        type="search"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        placeholder="Search the directory"
-                        aria-label="Search the directory"
-                        maxLength={80}
-                      />
-                    </div>
-                  </form>
-
-                  {filteredRows.length === 0 ? (
-                    <p className="hero-frag__empty">
-                      {rows.length === 0
-                        ? "Open the directory to browse every entry."
-                        : `Nothing in these top rows matches “${query.trim()}”. Press Enter to search all ${NF.format(data?.total ?? 0)}.`}
-                    </p>
-                  ) : (
-                    filteredRows.map((row, index) => (
-                      <Link
-                        key={row.fullName}
-                        href={`/tool/${row.fullName.split("/").map(encodeURIComponent).join("/")}`}
-                        className="hero-row"
-                        data-selected={index === 0 ? "true" : "false"}
-                      >
-                        <span>
-                          <span className="hero-row__name">{row.name}</span>
-                          <span className="hero-row__meta">
-                            {[row.language, row.license].filter(Boolean).join(" · ") ||
-                              "Public repository"}
-                          </span>
-                        </span>
-                        <span className="hero-row__stars">
-                          {NF.format(row.stars)}
-                          <Star className="star" aria-hidden="true" />
-                        </span>
-                      </Link>
-                    ))
-                  )}
+          <div className="hero-base">
+            <div className="hero-base__left">
+              <span className="hero-base__mark" aria-hidden="true">
+                <Mark />
+              </span>
+              <div className="hero-base__copy">
+                <p className="hero-base__claim">
+                  Open-source software, ranked by the stars GitHub actually
+                  reports.
+                </p>
+                {data ? (
+                  <p className="hero-base__meta">
+                    <strong>{formatRepoScale(data.total)}</strong> repositories{" "}
+                    <span>live from GitHub</span>
+                  </p>
+                ) : null}
+                <div className="hero-base__actions">
+                  <Link href="/directory" className="hero-base__cta">
+                    Open the directory
+                    <ArrowIcon />
+                  </Link>
+                  <Link href="/categories" className="hero-base__link">
+                    Browse categories
+                  </Link>
                 </div>
               </div>
             </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap showcase">
-          <div className="plate" data-ui data-reveal>
-            {activeRow ? (
-              <>
-                <div className="plate__top">
-                  <div>
-                    <div className="plate__name">{activeRow.name}</div>
-                    <div className="plate__repo">{activeRow.fullName}</div>
-                  </div>
-                </div>
-                <p className="plate__desc">{activeRow.description}</p>
-                <div className="plate__stats">
-                  <div className="plate__stat">
-                    <span>Stars</span>
-                    <strong>{NF.format(activeRow.stars)}</strong>
-                  </div>
-                  <div className="plate__stat">
-                    <span>Forks</span>
-                    <strong>{NF.format(activeRow.forks)}</strong>
-                  </div>
-                  <div className="plate__stat">
-                    <span>Licence</span>
-                    <strong>{activeRow.license ?? "n/a"}</strong>
-                  </div>
-                  <div className="plate__stat">
-                    <span>Language</span>
-                    <strong>{activeRow.language ?? "n/a"}</strong>
-                  </div>
-                </div>
-                <div className="plate__topics">
-                  {activeRow.topics.slice(0, 4).map((topic) => (
-                    <span key={topic}>{topic}</span>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <p className="plate__desc">
-                The directory is empty right now. Everything here fills in the
-                moment a repository is added.
-              </p>
-            )}
-          </div>
-
-          <div className="showcase__side">
-            <div className="tabs" data-reveal>
-              {TABS.map((item, index) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  aria-pressed={index === tab}
-                  onClick={() => setTab(index)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="showcase__mid" data-reveal>
-              <h2>{TABS[tab].title}</h2>
-              <p>{TABS[tab].body}</p>
-            </div>
-
-            <div className="showcase__actions" data-reveal>
-              <Link href="/directory" className="cell cell--ink">
-                Open the directory
-              </Link>
-              <Link href="/categories" className="cell cell--soft">
-                Browse categories
-              </Link>
-            </div>
+            <h1 className="hero-base__tagline">
+              Every tool
+              <br />
+              is a real repo.
+            </h1>
           </div>
         </div>
       </section>
 
+      <div className="landing-rest">
       <section className="section">
         <div className="wrap stats">
           <div className="stats__top" data-reveal>
@@ -370,56 +215,24 @@ export function LandingPage({ data }: LandingPageProps) {
         <div className="wrap cats">
           <div className="cats__head" data-reveal>
             <h2 className="cats__word">Categories</h2>
-
-            {data && data.recent.length > 0 ? (
-              <div className="recent" data-ui>
-                <span className="recent__label">Just added</span>
-                {data.recent.map((row) => (
-                  <div className="recent__row" key={row.fullName}>
-                    <span>{row.name}</span>
-                    <b>
-                      {new Date(row.createdAt).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </b>
-                  </div>
-                ))}
-              </div>
-            ) : null}
           </div>
 
           <div className="cats__bars" data-ui>
-            {categories.map((category, index) => (
-              <details
+            {categories.map((category) => (
+              <Link
                 key={category.slug}
+                href={`/directory?category=${category.slug}`}
                 className="bar"
-                open={index === 0}
                 data-reveal
               >
-                <summary>
-                  {category.name}
-                  <span className="bar__count">{NF.format(category.count)}</span>
-                  <PlusIcon />
-                </summary>
-                <div className="bar__panel">
-                  {category.tools.map((tool) => (
-                    <div className="bar__item" key={tool.name}>
-                      {tool.name}
-                      <span>
-                        {NF.format(tool.stars)}
-                        <Star className="star" aria-hidden="true" />
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </details>
+                <span>{category.name}</span>
+                <span className="bar__count">{NF.format(category.count)}</span>
+              </Link>
             ))}
 
             <p className="cats__note">
-              Each shelf is a set of GitHub topics rather than a hand-written
-              list, so {data ? NF.format(data.total) : "every"} repository sorts
-              itself in. <Link href="/categories">Open all nine →</Link>
+              Each shelf is a set of GitHub topics, so every tool sorts itself
+              in. <Link href="/categories">Open all nine →</Link>
             </p>
           </div>
         </div>
@@ -514,6 +327,7 @@ export function LandingPage({ data }: LandingPageProps) {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
@@ -550,22 +364,6 @@ function ArrowIcon() {
     >
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      className="bar__plus"
-      viewBox="0 0 14 14"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M7 1v12M1 7h12" />
     </svg>
   );
 }

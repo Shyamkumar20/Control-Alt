@@ -1,24 +1,10 @@
 import { CATEGORIES } from "@/lib/categories";
 import type { ToolListItem } from "@/lib/types";
 
-export interface LandingRow {
-  fullName: string;
-  name: string;
-  description: string;
-  license: string | null;
-  language: string | null;
-  stars: number;
-  forks: number;
-  topics: string[];
-  htmlUrl: string;
-  createdAt: string;
-}
-
 export interface LandingCategory {
   slug: string;
   name: string;
   count: number;
-  tools: { name: string; stars: number }[];
 }
 
 export interface LandingThreshold {
@@ -37,9 +23,6 @@ export interface LandingData {
   thresholds: LandingThreshold[];
   tabs: LandingTab[];
   categories: LandingCategory[];
-  rows: LandingRow[];
-  showcase: LandingRow[];
-  recent: LandingRow[];
 }
 
 const DOCKER_TOPICS = new Set([
@@ -53,21 +36,6 @@ const DOCKER_TOPICS = new Set([
 
 const STAR_THRESHOLDS = [0, 100, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000];
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-function toRow(tool: ToolListItem): LandingRow {
-  return {
-    fullName: tool.fullName,
-    name: tool.name,
-    description: tool.description,
-    license: tool.license,
-    language: tool.language,
-    stars: tool.stars,
-    forks: tool.forks,
-    topics: tool.topics,
-    htmlUrl: tool.htmlUrl,
-    createdAt: tool.createdAt,
-  };
-}
 
 function thresholdLabel(value: number): string {
   if (value === 0) return "Any";
@@ -88,21 +56,13 @@ export function buildLandingData(tools: ToolListItem[]): LandingData {
     count: byStars.filter((tool) => tool.stars >= value).length,
   }));
 
-  const categories: LandingCategory[] = CATEGORIES.map((category) => {
-    const inCategory = byStars.filter((tool) =>
+  const categories: LandingCategory[] = CATEGORIES.map((category) => ({
+    slug: category.slug,
+    name: category.name,
+    count: tools.filter((tool) =>
       tool.topics.some((topic) => category.topics.includes(topic.toLowerCase()))
-    );
-
-    return {
-      slug: category.slug,
-      name: category.name,
-      count: inCategory.length,
-      tools: inCategory.slice(0, 3).map((tool) => ({
-        name: tool.name,
-        stars: tool.stars,
-      })),
-    };
-  }).filter((category) => category.count > 0);
+    ).length,
+  })).filter((category) => category.count > 0);
 
   const now = Date.now();
   const isTrending = (tool: ToolListItem) =>
@@ -116,26 +76,10 @@ export function buildLandingData(tools: ToolListItem[]): LandingData {
     { label: "Docker / Self-host", count: tools.filter(isSelfHosted).length },
   ];
 
-  const trending = byStars.find(isTrending);
-  const selfHosted = byStars.find(isSelfHosted);
-
-  const showcase = [byStars[0], trending, selfHosted]
-    .filter((tool): tool is ToolListItem => Boolean(tool))
-    .filter((tool, index, list) => list.findIndex((t) => t.id === tool.id) === index)
-    .map(toRow);
-
-  const recent = [...tools]
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || b.id - a.id)
-    .slice(0, 6)
-    .map(toRow);
-
   return {
     total: tools.length,
     thresholds,
     tabs,
     categories,
-    rows: byStars.slice(0, 5).map(toRow),
-    showcase,
-    recent,
   };
 }
