@@ -1,0 +1,1293 @@
+{
+ "url": "https://controlalt-beryl.vercel.app",
+ "at": "2026-10-30T09:02:36.626Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 1,
+   "filled": [
+    0.17
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 900,
+     "screens": 1,
+     "words": 121,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "chars": 22,
+     "lines": 2,
+     "size": 44,
+     "vw": 3.1,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1.1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.48,
+     "top": 196,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "lines": 2,
+     "size": 44,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Take control. Go open.",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.48,
+      "top": 196,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 1,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 1,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      12,
+      14,
+      44
+     ],
+     "sizeCount": 4,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 12,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.9
+     },
+     "measureChars": 74,
+     "max": {
+      "size": 44,
+      "vw": 3.1,
+      "font": "Inter",
+      "text": "Take control."
+     },
+     "monoShare": 0.19,
+     "monoProseShare": 0.19,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "Open-source directory · powered by live ",
+      "No account needed · free to browse",
+      "Every entry is a real, public repository",
+      "ControlAlt"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.072,
+     "microSamples": [
+      "Open-source directory · powered by live "
+     ],
+     "upperShare": 0.07,
+     "centerShare": 0.44,
+     "smallText": 10
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#888888",
+       "share": 0.62
+      },
+      {
+       "color": "#555555",
+       "share": 0.24
+      },
+      {
+       "color": "#e8e8e8",
+       "share": 0.11
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#3b82f6",
+      "hsl": {
+       "h": 217,
+       "s": 0.91,
+       "l": 0.6
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "Open-source directory · powered by live ",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "No account needed · free to browse",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Every entry is a real, public repository",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "ControlAlt",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Skip the intro → open the directory",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Enter the directory",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 2,
+     "radius": 6,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Enter the directory",
+      "Browse categories"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "header.border-b.border-ca-border 1440px",
+      "footer.border-t.border-ca-border 1440px"
+     ],
+     "outlinedBoxes": 3,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 548
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 49,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 900,
+    "margins": {
+     "left": 36,
+     "right": 36
+    },
+    "sections": [],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Take control. Go open.",
+      "size": 44,
+      "top": 196,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [],
+    "leftBlocks": 0,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.17,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 300,
+     "h": 720
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 1,
+   "filled": [
+    0.23
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 1024,
+     "screens": 1,
+     "words": 121,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "chars": 22,
+     "lines": 2,
+     "size": 44,
+     "vw": 5.7,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1.1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 196,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "lines": 2,
+     "size": 44,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Take control. Go open.",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 196,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 1,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 1,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      12,
+      14,
+      44
+     ],
+     "sizeCount": 4,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 12,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.9
+     },
+     "measureChars": 74,
+     "max": {
+      "size": 44,
+      "vw": 5.7,
+      "font": "Inter",
+      "text": "Take control."
+     },
+     "monoShare": 0.19,
+     "monoProseShare": 0.19,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "Open-source directory · powered by live ",
+      "No account needed · free to browse",
+      "Every entry is a real, public repository",
+      "ControlAlt"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.072,
+     "microSamples": [
+      "Open-source directory · powered by live "
+     ],
+     "upperShare": 0.07,
+     "centerShare": 0.44,
+     "smallText": 10
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#888888",
+       "share": 0.62
+      },
+      {
+       "color": "#555555",
+       "share": 0.24
+      },
+      {
+       "color": "#e8e8e8",
+       "share": 0.11
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#3b82f6",
+      "hsl": {
+       "h": 217,
+       "s": 0.91,
+       "l": 0.6
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "Open-source directory · powered by live ",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "No account needed · free to browse",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Every entry is a real, public repository",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "ControlAlt",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Skip the intro → open the directory",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Enter the directory",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 2,
+     "radius": 6,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Enter the directory",
+      "Browse categories"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "header.border-b.border-ca-border 768px",
+      "footer.border-t.border-ca-border 768px"
+     ],
+     "outlinedBoxes": 3,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 548
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 49,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 1024,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "section.mx-auto.w-full",
+      "tag": "section",
+      "top": 49,
+      "height": 499,
+      "words": 51,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Take control.",
+       "size": 44,
+       "tag": "h1"
+      },
+      "left": 132,
+      "right": 132,
+      "textLeft": 132,
+      "textRight": 132,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.mx-auto.w-full",
+      "tag": "section",
+      "top": 548,
+      "height": 294,
+      "words": 56,
+      "media": 0,
+      "middle": 49,
+      "heading": {
+       "text": "Live GitHub data",
+       "size": 12,
+       "tag": "h2"
+      },
+      "left": 33,
+      "right": 37,
+      "textLeft": 33,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Take control. Go open.",
+      "size": 44,
+      "top": 196,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [],
+    "leftBlocks": 0,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.56,
+    0.46
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 1202,
+     "screens": 1.4,
+     "words": 121,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 7,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "chars": 22,
+     "lines": 2,
+     "size": 32,
+     "vw": 8.2,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.025,
+     "leading": 1.1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 179,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Take control. Go open.",
+     "words": 4,
+     "lines": 2,
+     "size": 32,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Take control. Go open.",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 179,
+      "tag": "h1",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 1,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 1,
+     "medianWords": null,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      12,
+      13,
+      14,
+      32
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 12,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 4.9
+     },
+     "measureChars": 55,
+     "max": {
+      "size": 32,
+      "vw": 8.2,
+      "font": "Inter",
+      "text": "Take control."
+     },
+     "monoShare": 0.19,
+     "monoProseShare": 0.19,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "Open-source directory · powered by live ",
+      "No account needed · free to browse",
+      "Every entry is a real, public repository",
+      "ControlAlt"
+     ],
+     "microLabels": 1,
+     "microLabelShare": 0.072,
+     "microSamples": [
+      "Open-source directory · powered by live "
+     ],
+     "upperShare": 0.07,
+     "centerShare": 0.44,
+     "smallText": 10
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [],
+     "textColors": [
+      {
+       "color": "#888888",
+       "share": 0.62
+      },
+      {
+       "color": "#555555",
+       "share": 0.24
+      },
+      {
+       "color": "#e8e8e8",
+       "share": 0.11
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#3b82f6",
+      "hsl": {
+       "h": 217,
+       "s": 0.91,
+       "l": 0.6
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": [
+      {
+       "text": "Open-source directory · powered by live ",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "No account needed · free to browse",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Every entry is a real, public repository",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "ControlAlt",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Skip the intro → open the directory",
+       "ratio": 2.6,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#555555",
+       "bg": "#0f0f0f"
+      },
+      {
+       "text": "Enter the directory",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 2,
+     "radius": 6,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Enter the directory",
+      "Browse categories"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "header.border-b.border-ca-border 390px",
+      "footer.border-t.border-ca-border 390px"
+     ],
+     "outlinedBoxes": 3,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 8,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 49,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 1202,
+    "margins": {
+     "left": 22,
+     "right": 12
+    },
+    "sections": [
+     {
+      "sel": "section.mx-auto.w-full",
+      "tag": "section",
+      "top": 49,
+      "height": 534,
+      "words": 51,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Take control.",
+       "size": 32,
+       "tag": "h1"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.mx-auto.w-full",
+      "tag": "section",
+      "top": 583,
+      "height": 540,
+      "words": 56,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Live GitHub data",
+       "size": 12,
+       "tag": "h2"
+      },
+      "left": 33,
+      "right": 43,
+      "textLeft": 33,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Take control. Go open.",
+      "size": 32,
+      "top": 179,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [],
+    "leftBlocks": 0,
+    "bodySize": 12,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: ui-monospace — e.g. \"Open-source directory · powered by live \", \"No account needed · free to browse\", \"Every entry is a real, public repository\", \"ControlAlt\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "1 tiny uppercase letter-spaced label(s): \"Open-source directory · powered by live \"",
+   "fix": "Prefer sentence case at body size.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "2 thin rule(s)/divider line(s): header.border-b.border-ca-border 1440px | footer.border-t.border-ca-border 1440px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "3 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "1 row(s) of identical cards each topped with a small icon (3 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"Open-source directory · powered by live \" 2.6:1 needs 4.5:1; \"No account needed · free to browse\" 2.6:1 needs 4.5:1; \"Every entry is a real, public repository\" 2.6:1 needs 4.5:1; \"ControlAlt\" 2.6:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 12px (the size most of the running text is set in).",
+   "fix": "Body copy 16–20px. Map small sizes from blueprints onto your body step.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "grey-body",
+   "width": 1440,
+   "message": "The running text is a soft grey on its ground (4.9:1).",
+   "fix": "Set body copy in the full ink (7:1 or more). Keep the muted ink for secondary notes; pages read thin and unfinished when everything is grey.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "10 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "focal-point",
+   "width": 1440,
+   "message": "The first screen has no dominant element: the largest type is 44px (3.1vw) and no single picture holds a third of the viewport.",
+   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\before\\desktop-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\before\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\before\\tablet-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\before\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\before\\mobile-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\before\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

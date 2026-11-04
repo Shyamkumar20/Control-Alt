@@ -1,0 +1,2437 @@
+{
+ "url": "http://localhost:3114/",
+ "at": "2026-10-30T09:10:13.936Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.23,
+    0.35,
+    0.11,
+    0.4,
+    0.29,
+    0.67,
+    0.56
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 2,
+    "transitions": 20,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 5973,
+     "screens": 6.6,
+     "words": 281,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 45,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 3,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 2,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "chars": 25,
+     "lines": 2,
+     "size": 74.9,
+     "vw": 5.2,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.53,
+     "top": 141,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "lines": 2,
+     "size": 74.9,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Every tool is a real repo",
+      "words": 6,
+      "chars": 25,
+      "lines": 2,
+      "size": 74.9,
+      "vw": 5.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 141,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "The whole table",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 1394,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How many stars?",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.57,
+      "top": 2042,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "444 repos",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 273.6,
+      "vw": 19,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 2615,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Categories",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.46,
+      "top": 2992,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, name the tool you pay for.",
+      "words": 7,
+      "chars": 33,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 3876,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then check the repo is alive.",
+      "words": 6,
+      "chars": 29,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.62,
+      "top": 4064,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Next, filter to what self-hosts.",
+      "words": 5,
+      "chars": 32,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 4250,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Finally, keep the change.",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 4436,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Browse",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 345.6,
+      "vw": 24,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.78,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 4970,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "C O N T R O L A L T",
+      "words": 10,
+      "chars": 19,
+      "lines": 2,
+      "size": 62,
+      "vw": 4.3,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 5422,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      15,
+      16,
+      17,
+      18,
+      60,
+      62,
+      75,
+      274,
+      346
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 18,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 15.6
+     },
+     "measureChars": 59,
+     "max": {
+      "size": 345.6,
+      "vw": 24,
+      "font": "Inter",
+      "text": "Browse"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Open Video →",
+      "above": "First, name the tool you pay for.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 3831
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0f0f0f",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#3b82f6",
+       "top": 519,
+       "hsl": {
+        "h": 217,
+        "s": 0.91,
+        "l": 0.6
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e8e8e8",
+       "share": 0.7
+      },
+      {
+       "color": "#888888",
+       "share": 0.27
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      },
+      {
+       "color": "#0f0f0f",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#3b82f6",
+      "hsl": {
+       "h": 217,
+       "s": 0.91,
+       "l": 0.6
+      },
+      "fg": "#e8e8e8"
+     },
+     "lowContrast": [
+      {
+       "text": "Open the directory",
+       "ratio": 1,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#e8e8e8"
+      },
+      {
+       "text": "Open the directory",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "TypeScript · MIT",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "398,821",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 15,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": 6,
+     "height": 72,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Open the directory",
+      "reaTypeScript · MIT 398,821"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 4,
+     "boxRadius": 6,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 60,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 5973,
+    "margins": {
+     "left": 32,
+     "right": 86
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 933,
+      "words": 45,
+      "media": 0,
+      "middle": 219,
+      "heading": {
+       "text": "Every tool",
+       "size": 75,
+       "tag": "h1"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 86,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 933,
+      "height": 950,
+      "words": 53,
+      "media": 0,
+      "middle": 134,
+      "heading": {
+       "text": "The whole table",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 58,
+      "right": 123,
+      "textLeft": 58,
+      "textRight": 123,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 1883,
+      "height": 950,
+      "words": 25,
+      "media": 0,
+      "middle": 567,
+      "heading": {
+       "text": "How many stars?",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 33,
+      "textLeft": 32,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 2834,
+      "height": 884,
+      "words": 103,
+      "media": 0,
+      "middle": 350,
+      "heading": {
+       "text": "Categories",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 50,
+      "right": 366,
+      "textLeft": 50,
+      "textRight": 366,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 3718,
+      "height": 848,
+      "words": 69,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "First, name the tool you pay for.",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 403,
+      "textLeft": 32,
+      "textRight": 403,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.close-band",
+      "tag": "section",
+      "top": 4724,
+      "height": 540,
+      "words": 1,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Browse",
+       "size": 346,
+       "tag": "h2"
+      },
+      "left": 146,
+      "right": 146,
+      "textLeft": 146,
+      "textRight": 146,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 5264,
+      "height": 709,
+      "words": 32,
+      "media": 0,
+      "middle": 312,
+      "heading": null,
+      "left": 32,
+      "right": 52,
+      "textLeft": 32,
+      "textRight": 52,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 2200,
+      "height": 356
+     },
+     {
+      "top": 4564,
+      "height": 328
+     },
+     {
+      "top": 5264,
+      "height": 512
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Every tool is a real repo",
+      "size": 75,
+      "top": 141,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 4
+     },
+     {
+      "x": 744,
+      "n": 4
+     },
+     {
+      "x": 118,
+      "n": 2
+     },
+     {
+      "x": 205,
+      "n": 2
+     },
+     {
+      "x": 146,
+      "n": 1
+     },
+     {
+      "x": 291,
+      "n": 1
+     },
+     {
+      "x": 1086,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 15,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.36,
+    "voidBox": {
+     "x": 480,
+     "y": 120,
+     "w": 960,
+     "h": 480
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.26,
+    0.74,
+    0.13,
+    0.67,
+    0.46,
+    0.69,
+    0.58
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 2,
+    "transitions": 20,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 6226,
+     "screens": 6.1,
+     "words": 281,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 45,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 3,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 2,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "chars": 25,
+     "lines": 2,
+     "size": 44,
+     "vw": 5.7,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 152,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "lines": 2,
+     "size": 44,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Every tool is a real repo",
+      "words": 6,
+      "chars": 25,
+      "lines": 2,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 152,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "The whole table",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1919,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How many stars?",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 2235,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "444 repos",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 145.9,
+      "vw": 19,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 2905,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Categories",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3233,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, name the tool you pay for.",
+      "words": 7,
+      "chars": 33,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4235,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then check the repo is alive.",
+      "words": 6,
+      "chars": 29,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.64,
+      "top": 4393,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Next, filter to what self-hosts.",
+      "words": 5,
+      "chars": 32,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.64,
+      "top": 4551,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Finally, keep the change.",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.64,
+      "top": 4709,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Browse",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 184.3,
+      "vw": 24,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.78,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 5354,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "C O N T R O L A L T",
+      "words": 10,
+      "chars": 19,
+      "lines": 3,
+      "size": 35.3,
+      "vw": 4.6,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 5618,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      15,
+      16,
+      17,
+      18,
+      32,
+      34,
+      35,
+      44,
+      146,
+      184
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 18,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 15.6
+     },
+     "measureChars": 29,
+     "max": {
+      "size": 184.3,
+      "vw": 24,
+      "font": "Inter",
+      "text": "Browse"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "glance",
+      "above": "First, name the tool you pay for.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 4214
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0f0f0f",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#3b82f6",
+       "top": 478,
+       "hsl": {
+        "h": 217,
+        "s": 0.91,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#1a1a1a",
+       "top": 1120,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e8e8e8",
+       "share": 0.7
+      },
+      {
+       "color": "#888888",
+       "share": 0.27
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      },
+      {
+       "color": "#0f0f0f",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#3b82f6",
+      "hsl": {
+       "h": 217,
+       "s": 0.91,
+       "l": 0.6
+      },
+      "fg": "#e8e8e8"
+     },
+     "lowContrast": [
+      {
+       "text": "Open the directory",
+       "ratio": 1,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#e8e8e8"
+      },
+      {
+       "text": "Open the directory",
+       "ratio": 2.9,
+       "need": 4.5,
+       "size": 15,
+       "fg": "#888888",
+       "bg": "#e8e8e8"
+      },
+      {
+       "text": "Open the directory",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "TypeScript · MIT",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "398,821",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 15,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 2,
+     "radius": 6,
+     "height": 72,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Open the directory",
+      "reaTypeScript · MIT 398,821"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 4,
+     "boxRadius": 6,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 60,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 6226,
+    "margins": {
+     "left": 32,
+     "right": 68
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 1024,
+      "words": 45,
+      "media": 0,
+      "middle": 22,
+      "heading": {
+       "text": "Every tool",
+       "size": 44,
+       "tag": "h1"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 86,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 1024,
+      "height": 1115,
+      "words": 53,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 32,
+      "right": 84,
+      "textLeft": 32,
+      "textRight": 84,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 2139,
+      "height": 997,
+      "words": 27,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "How many stars?",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 336,
+      "textLeft": 32,
+      "textRight": 336,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 3137,
+      "height": 1002,
+      "words": 103,
+      "media": 0,
+      "middle": 276,
+      "heading": {
+       "text": "Categories",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 68,
+      "textLeft": 32,
+      "textRight": 68,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 4139,
+      "height": 673,
+      "words": 69,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "First, name the tool you pay for.",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 187,
+      "textLeft": 32,
+      "textRight": 187,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.close-band",
+      "tag": "section",
+      "top": 4907,
+      "height": 614,
+      "words": 1,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Browse",
+       "size": 184,
+       "tag": "h2"
+      },
+      "left": 78,
+      "right": 78,
+      "textLeft": 78,
+      "textRight": 78,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 5522,
+      "height": 705,
+      "words": 32,
+      "media": 0,
+      "middle": 97,
+      "heading": null,
+      "left": 32,
+      "right": 52,
+      "textLeft": 32,
+      "textRight": 52,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 832,
+      "height": 312
+     },
+     {
+      "top": 1244,
+      "height": 396
+     },
+     {
+      "top": 2364,
+      "height": 508
+     },
+     {
+      "top": 4812,
+      "height": 500
+     },
+     {
+      "top": 5524,
+      "height": 448
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Every tool is a real repo",
+      "size": 44,
+      "top": 152,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 9
+     },
+     {
+      "x": 78,
+      "n": 3
+     },
+     {
+      "x": 124,
+      "n": 2
+     },
+     {
+      "x": 170,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 15,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.46,
+    0.54,
+    0.2,
+    0.71,
+    0.49,
+    0.68,
+    0.47
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 2,
+    "transitions": 20,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 413,
+     "h": 892
+    },
+    "page": {
+     "height": 5332,
+     "screens": 6,
+     "words": 281,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 45,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 3,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 2,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "chars": 25,
+     "lines": 2,
+     "size": 39,
+     "vw": 9.4,
+     "font": "Inter",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.87,
+     "top": 100,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every tool is a real repo",
+     "words": 6,
+     "lines": 2,
+     "size": 39,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Every tool is a real repo",
+      "words": 6,
+      "chars": 25,
+      "lines": 2,
+      "size": 39,
+      "vw": 9.4,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 100,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "rea",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 24,
+      "vw": 5.8,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.02,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 838,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "The whole table",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 1262,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How many stars?",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 1572,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "444 repos",
+      "words": 2,
+      "chars": 9,
+      "lines": 1,
+      "size": 117,
+      "vw": 28.3,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 2117,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Categories",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 34,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 2411,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "First, name the tool you pay for.",
+      "words": 7,
+      "chars": 33,
+      "lines": 2,
+      "size": 34,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 3398,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Then check the repo is alive.",
+      "words": 6,
+      "chars": 29,
+      "lines": 2,
+      "size": 32.8,
+      "vw": 7.9,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.81,
+      "top": 3585,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Next, filter to what self-hosts.",
+      "words": 5,
+      "chars": 32,
+      "lines": 2,
+      "size": 32.8,
+      "vw": 7.9,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 3769,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Finally, keep the change.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 32.8,
+      "vw": 7.9,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.7,
+      "top": 3952,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Browse",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 93.6,
+      "vw": 22.7,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.78,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.75,
+      "top": 4467,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      14,
+      15,
+      16,
+      17,
+      20,
+      26,
+      33,
+      34,
+      39,
+      94,
+      117
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 15.6
+     },
+     "measureChars": 48,
+     "max": {
+      "size": 117,
+      "vw": 28.3,
+      "font": "Inter",
+      "text": "444"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "glance",
+      "above": "First, name the tool you pay for.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16,
+      "top": 3377
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0f0f0f",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0f0f0f",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#3b82f6",
+       "top": 376,
+       "hsl": {
+        "h": 217,
+        "s": 0.91,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#1a1a1a",
+       "top": 812,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e8e8e8",
+       "share": 0.7
+      },
+      {
+       "color": "#888888",
+       "share": 0.27
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.01
+      },
+      {
+       "color": "#60a5fa",
+       "share": 0.01
+      },
+      {
+       "color": "#0f0f0f",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#e8e8e8",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 0.91
+      },
+      "fg": "#e8e8e8"
+     },
+     "lowContrast": [
+      {
+       "text": "Open the directory",
+       "ratio": 1,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#e8e8e8"
+      },
+      {
+       "text": "Open the directory",
+       "ratio": 2.9,
+       "need": 4.5,
+       "size": 15,
+       "fg": "#888888",
+       "bg": "#e8e8e8"
+      },
+      {
+       "text": "Open the directory",
+       "ratio": 3,
+       "need": 4.5,
+       "size": 16,
+       "fg": "#e8e8e8",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "TypeScript · MIT",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 14,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      },
+      {
+       "text": "398,821",
+       "ratio": 3.7,
+       "need": 4.5,
+       "size": 15,
+       "fg": "#ffffff",
+       "bg": "#3b82f6"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 1,
+     "radius": 6,
+     "height": 72,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Open the directory"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 3,
+     "boxRadius": 6,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 60,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 413,
+     "h": 892
+    },
+    "pageH": 5332,
+    "margins": {
+     "left": 16,
+     "right": 39
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 716,
+      "words": 40,
+      "media": 0,
+      "middle": 16,
+      "heading": {
+       "text": "Every tool",
+       "size": 39,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 1,
+      "textLeft": 16,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 716,
+      "height": 760,
+      "words": 53,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "rea",
+       "size": 24,
+       "tag": "div"
+      },
+      "left": 16,
+      "right": 51,
+      "textLeft": 16,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 1476,
+      "height": 839,
+      "words": 27,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "How many stars?",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 39,
+      "textLeft": 16,
+      "textRight": 39,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 2315,
+      "height": 987,
+      "words": 103,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Categories",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 75,
+      "textLeft": 16,
+      "textRight": 75,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 3302,
+      "height": 778,
+      "words": 69,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "First, name the tool you pay for.",
+       "size": 34,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 39,
+      "textLeft": 16,
+      "textRight": 39,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.close-band",
+      "tag": "section",
+      "top": 4176,
+      "height": 388,
+      "words": 1,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Browse",
+       "size": 94,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 86,
+      "textLeft": 16,
+      "textRight": 86,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 4564,
+      "height": 768,
+      "words": 32,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 49,
+      "textLeft": 16,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 1700,
+      "height": 392
+     },
+     {
+      "top": 4080,
+      "height": 364
+     },
+     {
+      "top": 4560,
+      "height": 440
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Every tool is a real repo",
+      "size": 39,
+      "top": 100,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 16,
+      "n": 10
+     },
+     {
+      "x": 39,
+      "n": 2
+     },
+     {
+      "x": 63,
+      "n": 2
+     },
+     {
+      "x": 86,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 15,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Open Video →\" above \"First, name the tool you pay for.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Unreadable text: \"Open the directory\" 1:1 (#e8e8e8 on #e8e8e8)",
+   "fix": "Raise contrast to at least 4.5:1 for text, 3:1 for large display.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 2 picture(s) on the page (0 photographs, footage or raster images, 2 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 32px on the left, 86px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "blank-gap",
+   "width": 1440,
+   "message": "A 512px stretch at 5264px holds nothing.",
+   "fix": "Check that it is a deliberate rest (once per page at most); otherwise close it to the normal section gap."
+  },
+  {
+   "level": "WARN",
+   "id": "hero-void",
+   "width": 1440,
+   "message": "36% of the first screen is one empty block (960×480px at 480,120).",
+   "fix": "Place the void on purpose or fill it: move the picture, the film or one fact into it, grow the headline to meet it, or shrink the screen to its content. A void reads as placed only when something closes it on the far side and it is the screen's one rest."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "1 headline(s) wrap past two lines at 768px: \"C O N T R O L A L T\" → 3 lines (10 words, 35.3px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 768,
+   "message": "10 different font sizes (15, 16, 17, 18, 32, 34, 35, 44, 146, 184).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "lopsided",
+   "width": 768,
+   "message": "A section keeps its content on one side and leaves 336px of the width empty: \"How many stars?\".",
+   "fix": "Fill the other side with what the section has (its picture, a second column, the figure), or defend the void in one sentence."
+  },
+  {
+   "level": "FAIL",
+   "id": "blank-gap",
+   "width": 768,
+   "message": "3 stretch(es) of the page hold nothing at all: 508px at 2364px; 500px at 4812px; 448px at 5524px (the screen is 1024px tall).",
+   "fix": "Close the gap: a section gap is 120–240px on desktop and 72–112px on a phone. Look for a min-height: 100vh on a short section, an empty grid row, a hidden element still holding its space, or a reveal that never fired. A deliberate rest is a placed picture or colour field, not nothing.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "untitled-section",
+   "width": 768,
+   "message": "A section carries text but no heading: section.section at 1024px.",
+   "fix": "Name it with a short heading unless it is the continuation of the section above."
+  },
+  {
+   "level": "FAIL",
+   "id": "off-centre",
+   "width": 390,
+   "message": "The page sits off-centre: its content comes to 16px from the left edge but only to 39px from the right, at 390px.",
+   "fix": "Give the page one pair of equal margins. Check the wrapper for a max-width without margin-inline: auto, a grid with an empty last column, or padding on one side only. If one side is meant to hold air, it must still be closed by something that reaches the margin (a picture, the navigation's last item, a figure)."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\after\\desktop-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\after\\desktop-page-01.jpg",
+    "Z:\\OpenSourceFinder\\.taste-skill\\after\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\after\\tablet-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\after\\tablet-page-01.jpg",
+    "Z:\\OpenSourceFinder\\.taste-skill\\after\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "Z:\\OpenSourceFinder\\.taste-skill\\after\\mobile-fold.jpg",
+   "pages": [
+    "Z:\\OpenSourceFinder\\.taste-skill\\after\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
