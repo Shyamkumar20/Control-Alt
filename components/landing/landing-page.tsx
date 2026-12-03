@@ -87,6 +87,7 @@ export function LandingPage({ data }: LandingPageProps) {
               <Link href="/categories" data-hide="sm">
                 Categories
               </Link>
+              <Link href="/submit">Submit</Link>
               <a
                 href="https://github.com/Shyamkumar20/Control-Alt"
                 target="_blank"
@@ -296,6 +297,7 @@ export function LandingPage({ data }: LandingPageProps) {
             <div className="footer__col">
               <Link href="/directory">Directory</Link>
               <Link href="/categories">Categories</Link>
+              <Link href="/submit">Submit a tool</Link>
             </div>
             <div className="footer__col">
               <a
@@ -304,13 +306,6 @@ export function LandingPage({ data }: LandingPageProps) {
                 rel="noopener noreferrer"
               >
                 Source
-              </a>
-              <a
-                href="https://github.com/Shyamkumar20/Control-Alt/blob/main/README.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                README
               </a>
             </div>
             <p className="footer__note">

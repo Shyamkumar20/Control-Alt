@@ -100,7 +100,7 @@ export function Topbar({
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <a
-            href="https://github.com"
+            href="https://github.com/Shyamkumar20/Control-Alt"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="ControlAlt on GitHub"
@@ -110,16 +110,14 @@ export function Topbar({
           >
             <Github className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Submit a tool on GitHub"
+          <Link
+            href="/submit"
+            title="Submit a tool"
             className="flex h-8 items-center gap-1.5 rounded-ca bg-ca-blue px-2.5 text-xs font-medium text-ca-on-accent transition-colors hover:bg-ca-blue-light sm:px-3"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden md:inline">Submit tool</span>
-          </a>
+          </Link>
         </div>
       </div>
     </header>

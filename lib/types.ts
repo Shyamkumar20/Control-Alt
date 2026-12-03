@@ -8,6 +8,7 @@ export interface ToolListItem {
   license: string | null;
   language: string | null;
   topics: string[];
+  category: string | null;
   stars: number;
   forks: number;
   htmlUrl: string;

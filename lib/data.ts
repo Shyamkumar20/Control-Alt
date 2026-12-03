@@ -1,5 +1,10 @@
 import { cache } from "react";
-import { CATEGORIES, getCategoryForTopic, type CategorySlug } from "@/lib/categories";
+import {
+  CATEGORIES,
+  getCategoryBySlug,
+  getCategoryForTopic,
+  type CategorySlug,
+} from "@/lib/categories";
 import { toToolListItem } from "@/lib/directory";
 import { createServerComponentClient } from "@/lib/supabase";
 import type { ToolListItem } from "@/lib/types";
@@ -22,6 +27,7 @@ export const getDirectoryTools = cache(async (): Promise<ToolListItem[]> => {
     const { data, error } = await supabase
       .from("software")
       .select("*")
+      .order("id", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
 
     if (error) {
@@ -81,6 +87,7 @@ export const getCatalogOverview = cache(async (): Promise<CatalogOverview> => {
     const { data, error } = await supabase
       .from("software")
       .select("*")
+      .order("id", { ascending: true })
       .range(from, from + pageSize - 1);
 
     if (error) {
@@ -88,12 +95,28 @@ export const getCatalogOverview = cache(async (): Promise<CatalogOverview> => {
       throw new Error("Unable to load the catalog.");
     }
 
-    const rows = (data ?? []) as unknown as Pick<Software, "id" | "topics">[];
+    const rows = (data ?? []) as unknown as Pick<
+      Software,
+      "id" | "topics" | "category"
+    >[];
 
     if (rows.length === 0) break;
     total += rows.length;
 
     for (const row of rows) {
+      const explicit = row.category
+        ? getCategoryBySlug(row.category)
+        : undefined;
+
+      if (explicit) {
+        const key = `${row.id}:${explicit.slug}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          counts.set(explicit.slug, (counts.get(explicit.slug) ?? 0) + 1);
+        }
+        continue;
+      }
+
       for (const topic of row.topics ?? []) {
         const category = getCategoryForTopic(topic);
         if (!category) continue;

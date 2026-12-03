@@ -59,6 +59,7 @@ export function toToolListItem(row: Software): ToolListItem {
     license: row.license_spdx,
     language: row.language,
     topics: row.topics ?? [],
+    category: row.category ?? null,
     stars: row.stars ?? 0,
     forks: row.forks ?? 0,
     htmlUrl: row.html_url,
@@ -67,7 +68,14 @@ export function toToolListItem(row: Software): ToolListItem {
   };
 }
 
-export function getToolCategory(tool: Pick<ToolListItem, "topics">) {
+export function getToolCategory(
+  tool: Pick<ToolListItem, "topics"> & { category?: string | null }
+) {
+  if (tool.category) {
+    const explicit = getCategoryBySlug(tool.category);
+    if (explicit) return explicit;
+  }
+
   for (const category of CATEGORIES) {
     if (tool.topics.some((topic) => category.topics.includes(topic.toLowerCase()))) {
       return category;
@@ -76,7 +84,9 @@ export function getToolCategory(tool: Pick<ToolListItem, "topics">) {
   return null;
 }
 
-export function getCategoryNameForTool(tool: Pick<ToolListItem, "topics">): string {
+export function getCategoryNameForTool(
+  tool: Pick<ToolListItem, "topics"> & { category?: string | null }
+): string {
   return getToolCategory(tool)?.name ?? "Uncategorized";
 }
 
@@ -85,6 +95,16 @@ export function buildCategoryFacets(tools: ToolListItem[]): Facet[] {
   const seen = new Set<string>();
 
   for (const tool of tools) {
+    const explicit = tool.category ? getCategoryBySlug(tool.category) : null;
+    if (explicit) {
+      const key = `${tool.id}:${explicit.slug}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        counts.set(explicit.slug, (counts.get(explicit.slug) ?? 0) + 1);
+      }
+      continue;
+    }
+
     for (const topic of tool.topics) {
       const category = getCategoryForTopic(topic);
       if (!category) continue;
@@ -154,6 +174,7 @@ function searchableText(tool: ToolListItem): string {
     tool.description,
     tool.language ?? "",
     tool.license ?? "",
+    tool.category ?? "",
     tool.topics.join(" "),
   ]
     .join(" ")
@@ -168,9 +189,12 @@ export function filterTools(
 
   return tools.filter((tool) => {
     if (filters.category !== "all") {
-      const belongs = tool.topics.some(
-        (topic) => getCategoryForTopic(topic)?.slug === filters.category
-      );
+      const explicit = tool.category ? getCategoryBySlug(tool.category) : null;
+      const belongs = explicit
+        ? explicit.slug === filters.category
+        : tool.topics.some(
+            (topic) => getCategoryForTopic(topic)?.slug === filters.category
+          );
       if (!belongs) return false;
     }
 

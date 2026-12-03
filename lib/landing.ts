@@ -1,4 +1,5 @@
 import { CATEGORIES } from "@/lib/categories";
+import { getToolCategory } from "@/lib/directory";
 import type { ToolListItem } from "@/lib/types";
 
 export interface LandingCategory {
@@ -59,8 +60,8 @@ export function buildLandingData(tools: ToolListItem[]): LandingData {
   const categories: LandingCategory[] = CATEGORIES.map((category) => ({
     slug: category.slug,
     name: category.name,
-    count: tools.filter((tool) =>
-      tool.topics.some((topic) => category.topics.includes(topic.toLowerCase()))
+    count: tools.filter(
+      (tool) => getToolCategory(tool)?.slug === category.slug
     ).length,
   })).filter((category) => category.count > 0);
 

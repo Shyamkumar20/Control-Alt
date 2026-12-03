@@ -68,65 +68,66 @@ queries = {
 
 repositories = {}
 
-for query in queries:
-    print(f"Searching: {query}")
+for query_group in queries.values():
+    for query in query_group:
+        print(f"Searching: {query}")
 
-    for page in range(1, 3):  # Up to 200 results per query
-        response = requests.get(
-            API_URL,
-            headers=headers,
-            params={
-                "q": query,
-                "sort": "stars",
-                "order": "desc",
-                "per_page": 100,
-                "page": page,
-            },
-            timeout=30,
-        )
-
-        if response.status_code == 403:
-            raise RuntimeError(
-                "GitHub rate limit or access restriction. "
-                "Wait and try again, or check your token."
+        for page in range(1, 3):  # Up to 200 results per query
+            response = requests.get(
+                API_URL,
+                headers=headers,
+                params={
+                    "q": query,
+                    "sort": "stars",
+                    "order": "desc",
+                    "per_page": 100,
+                    "page": page,
+                },
+                timeout=30,
             )
 
-        response.raise_for_status()
-        payload = response.json()
+            if response.status_code == 403:
+                raise RuntimeError(
+                    "GitHub rate limit or access restriction. "
+                    "Wait and try again, or check your token."
+                )
 
-        for repo in payload.get("items", []):
-            repo_id = repo["id"]
-            license_info = repo.get("license") or {}
+            response.raise_for_status()
+            payload = response.json()
 
-            record = {
-                "github_repo_id": repo_id,
-                "full_name": repo["full_name"],
-                "name": repo["name"],
-                "description": repo.get("description"),
-                "html_url": repo["html_url"],
-                "homepage": repo.get("homepage"),
-                "license_spdx": license_info.get("spdx_id"),
-                "language": repo.get("language"),
-                "topics": repo.get("topics", []),
-                "stars": repo.get("stargazers_count", 0),
-                "forks": repo.get("forks_count", 0),
-                "open_issues": repo.get("open_issues_count", 0),
-                "created_at": repo.get("created_at"),
-                "pushed_at": repo.get("pushed_at"),
-                "fetched_at": datetime.now(timezone.utc).isoformat(),
-            }
+            for repo in payload.get("items", []):
+                repo_id = repo["id"]
+                license_info = repo.get("license") or {}
 
-            repositories[repo_id] = record
+                record = {
+                    "github_repo_id": repo_id,
+                    "full_name": repo["full_name"],
+                    "name": repo["name"],
+                    "description": repo.get("description"),
+                    "html_url": repo["html_url"],
+                    "homepage": repo.get("homepage"),
+                    "license_spdx": license_info.get("spdx_id"),
+                    "language": repo.get("language"),
+                    "topics": repo.get("topics", []),
+                    "stars": repo.get("stargazers_count", 0),
+                    "forks": repo.get("forks_count", 0),
+                    "open_issues": repo.get("open_issues_count", 0),
+                    "created_at": repo.get("created_at"),
+                    "pushed_at": repo.get("pushed_at"),
+                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                }
 
-        print(
-            f"Page {page}: collected "
-            f"{len(payload.get('items', []))} results"
-        )
+                repositories[repo_id] = record
 
-        if len(payload.get("items", [])) < 100:
-            break
+            print(
+                f"Page {page}: collected "
+                f"{len(payload.get('items', []))} results"
+            )
 
-        time.sleep(2)
+            if len(payload.get("items", [])) < 100:
+                break
+
+            time.sleep(2)
 
 with open("software.json", "w", encoding="utf-8") as file:
     json.dump(

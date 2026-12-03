@@ -64,7 +64,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
     tool.license_spdx && tool.license_spdx.toUpperCase() !== "NOASSERTION"
       ? sanitizePlainText(tool.license_spdx)
       : null;
-  const category = getToolCategory({ topics: tool.topics ?? [] });
+  const category = getToolCategory({
+    topics: tool.topics ?? [],
+    category: tool.category,
+  });
   const repoUrl = validateGitHubUrl(tool.html_url);
   const websiteUrl = validateHttpsUrl(tool.homepage);
 
