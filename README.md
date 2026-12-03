@@ -143,12 +143,12 @@ The discovery bot runs **every Monday at 06:17 UTC** and is also available via m
 
 ```mermaid
 flowchart TD
-    A["GitHub Actions<br/>Mon 06:17 UTC"] --> B["Rotate category<br/>by ISO week"]
-    B --> C["Search GitHub<br/>is:public stars:>=1000<br/>fork:false archived:false"]
-    C --> D["Dedupe by repo ID<br/>and full name"]
-    D --> E["Pick 1 per category<br/>+ fill to 10"]
+    A["GitHub Actions<br/>Mon 06:17 UTC"] --> B["Rotate categories<br/>by ISO week"]
+    B --> C["Search GitHub<br/>is:public · stars:>=1000<br/>fork:false · archived:false"]
+    C --> D["Skip duplicates<br/>and existing repos"]
+    D --> E["1 repo per category<br/>fill up to 10"]
     E --> F[("Supabase<br/>software table")]
-    F --> G["ControlAlt<br/>directory & tool pages"]
+    F --> G["ControlAlt<br/>directory"]
 ```
 
 **Rules for every run**
