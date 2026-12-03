@@ -12,7 +12,7 @@
 
 <br />
 
-[🌐 Live site](https://controlalt-sigma.vercel.app) · [Why ControlAlt](#why-controlalt) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Discovery pipeline](#-discovery-pipeline) · [Project structure](#-project-structure)
+[🌐 Live site](https://controlalt-sigma.vercel.app) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Discovery pipeline](#-discovery-pipeline)
 
 </div>
 
