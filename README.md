@@ -142,7 +142,7 @@ GITHUB_TOKEN=ghp_...                        # optional, raises API limits
 The discovery bot runs **every Monday at 06:17 UTC** and is also available via manual dispatch.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["GitHub Actions<br/>Mon 06:17 UTC"] --> B["Rotate category<br/>by ISO week"]
     B --> C["Search GitHub<br/>is:public stars:>=1000<br/>fork:false archived:false"]
     C --> D["Dedupe by repo ID<br/>and full name"]
@@ -164,10 +164,17 @@ Run it yourself:
 
 ```bash
 # Preview without writing
-python -m scripts.discover_repositories --limit 10 --per-category 1 --min-stars 1000 --dry-run
+python -m scripts.discover_repositories \
+  --limit 10 \
+  --per-category 1 \
+  --min-stars 1000 \
+  --dry-run
 
 # Write to Supabase
-python -m scripts.discover_repositories --limit 10 --per-category 1 --min-stars 1000
+python -m scripts.discover_repositories \
+  --limit 10 \
+  --per-category 1 \
+  --min-stars 1000
 ```
 
 | Flag | Default | Meaning |
