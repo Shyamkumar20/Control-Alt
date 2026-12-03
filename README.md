@@ -8,11 +8,11 @@
 
 <br />
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org) [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org) [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com) [![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com) [![GitHub Actions](https://img.shields.io/badge/Discovery-weekly-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/discover-repositories.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org) [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org) [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com) [![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 
 <br />
 
-[Why ControlAlt](#why-controlalt) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Discovery pipeline](#-discovery-pipeline) · [Project structure](#-project-structure)
+[🌐 Live site](https://controlalt-sigma.vercel.app) · [Why ControlAlt](#why-controlalt) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Discovery pipeline](#-discovery-pipeline) · [Project structure](#-project-structure)
 
 </div>
 
@@ -77,7 +77,7 @@ Every entry is a real GitHub repository. Stars, language, licence, topics, and l
 | Data | **Supabase** (PostgreSQL + Row Level Security) |
 | Ingestion | **Python 3.12** + `requests` + `supabase-py` |
 | Automation | **GitHub Actions** (weekly cron) |
-| Hosting | **Netlify** (Next.js runtime) |
+| Hosting | **Vercel** (live) — Netlify config included |
 
 ---
 
