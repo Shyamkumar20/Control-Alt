@@ -42,7 +42,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            python -m scripts.discover_repositories --limit 10 --min-stars 1000 --dry-run
+            python -m scripts.discover_repositories --limit 10 --per-category 1 --min-stars 1000 --dry-run
           else
-            python -m scripts.discover_repositories --limit 10 --min-stars 1000
+            python -m scripts.discover_repositories --limit 10 --per-category 1 --min-stars 1000
           fi

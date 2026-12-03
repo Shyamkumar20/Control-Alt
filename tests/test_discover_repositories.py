@@ -1,4 +1,5 @@
 import unittest
+from collections import Counter
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -37,6 +38,18 @@ class FakeSearcher:
 
     def search(self, query, *, page, sort):
         self.requests.append((query, page, sort))
+        return self.items
+
+
+class TopicFilteringSearcher(FakeSearcher):
+    def __init__(self, items, blocked_topics):
+        super().__init__(items)
+        self.blocked_topics = blocked_topics
+
+    def search(self, query, *, page, sort):
+        self.requests.append((query, page, sort))
+        if any(f"topic:{topic} " in query for topic in self.blocked_topics):
+            return []
         return self.items
 
 
@@ -114,6 +127,36 @@ class RunDiscoveryTests(unittest.TestCase):
         records = upload.call_args[0][0]
         self.assertEqual(len(records), 10)
         self.assertTrue(all(record["category"] in discovery.SEARCH_QUERIES for record in records))
+
+        categories = Counter(record["category"] for record in records)
+        self.assertEqual(set(categories), set(discovery.SEARCH_QUERIES))
+        self.assertEqual(max(categories.values()), 2)
+
+    def test_per_category_parameter_controls_first_pass(self):
+        items = [
+            repository(repo_id, f"owner/repo-{repo_id}")
+            for repo_id in range(1, 21)
+        ]
+        searcher = FakeSearcher(items)
+
+        with (
+            patch.object(discovery, "create_supabase_client", return_value=object()),
+            patch.object(discovery, "load_existing_repositories", return_value=[]),
+            patch.object(discovery, "GitHubSearcher", return_value=searcher),
+            patch.object(discovery, "upload_records") as upload,
+        ):
+            count = discovery.run_discovery(
+                limit=10,
+                min_stars=1000,
+                per_category=2,
+                now=START,
+            )
+
+        self.assertEqual(count, 10)
+        records = upload.call_args[0][0]
+        categories = Counter(record["category"] for record in records)
+        self.assertEqual(len(categories), 5)
+        self.assertEqual(set(categories.values()), {2})
 
     def test_dry_run_does_not_upload(self):
         searcher = FakeSearcher([repository(1, "owner/repo")])
@@ -246,6 +289,30 @@ class DiscoveryTests(unittest.TestCase):
             [record["github_repo_id"] for _, record in selected],
             [2],
         )
+
+    def test_skips_exhausted_category_and_fills_from_others(self):
+        items = [
+            repository(repo_id, f"owner/repo-{repo_id}")
+            for repo_id in range(1, 21)
+        ]
+        searcher = TopicFilteringSearcher(
+            items,
+            {"video-streaming", "live-streaming", "media-server"},
+        )
+
+        selected = discovery.discover_repositories(
+            searcher,
+            set(),
+            set(),
+            10,
+            min_stars=1000,
+            now=START,
+            per_category=1,
+        )
+
+        categories = [category for category, _ in selected]
+        self.assertEqual(len(selected), 10)
+        self.assertNotIn("video", categories)
 
 
 if __name__ == "__main__":

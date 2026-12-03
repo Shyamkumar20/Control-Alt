@@ -18,6 +18,7 @@ API_URL = "https://api.github.com/search/repositories"
 DEFAULT_LIMIT = 10
 MAX_LIMIT = 100
 DEFAULT_MIN_STARS = 1000
+DEFAULT_PER_CATEGORY = 1
 DATABASE_PAGE_SIZE = 1000
 MAX_PAGES_PER_QUERY = 3
 MAX_SEARCH_REQUESTS = 30
@@ -115,6 +116,15 @@ def parse_min_stars(value):
             "Minimum stars must be between 0 and 1000000"
         )
     return stars
+
+
+def parse_per_category(value):
+    count = int(value)
+    if not 1 <= count <= MAX_LIMIT:
+        raise argparse.ArgumentTypeError(
+            f"Per-category count must be between 1 and {MAX_LIMIT}"
+        )
+    return count
 
 
 def normalize_https_url(value):
@@ -333,6 +343,7 @@ def discover_repositories(
     *,
     min_stars,
     now,
+    per_category=DEFAULT_PER_CATEGORY,
 ):
     if target <= 0:
         return []
@@ -345,7 +356,7 @@ def discover_repositories(
     rotation = (now.isocalendar().week - 1) % len(categories)
     categories = categories[rotation:] + categories[:rotation]
 
-    for category_quota in (1, target):
+    for category_quota in (per_category, target):
         if len(selected) >= target or request_count >= MAX_SEARCH_REQUESTS:
             break
 
@@ -406,6 +417,7 @@ def run_discovery(
     *,
     limit=DEFAULT_LIMIT,
     min_stars=DEFAULT_MIN_STARS,
+    per_category=DEFAULT_PER_CATEGORY,
     dry_run=False,
     now=None,
 ):
@@ -431,6 +443,7 @@ def run_discovery(
         limit,
         min_stars=min_stars,
         now=now,
+        per_category=per_category,
     )
     records = []
     for category, record in selected:
@@ -449,7 +462,7 @@ def run_discovery(
     action = "Would add" if dry_run else "Added"
     print(
         f"{action} {len(records)} repositories "
-        f"(limit {limit}, min stars {min_stars})"
+        f"(limit {limit}, per category {per_category}, min stars {min_stars})"
     )
     if category_counts:
         print("Search categories: " + ", ".join(
@@ -467,13 +480,21 @@ def run_discovery(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Add up to 10 public, highly starred GitHub repositories per run"
+        description=(
+            "Add one public, highly starred GitHub repository per category "
+            "up to a per-run limit"
+        )
     )
     parser.add_argument("--limit", type=parse_limit, default=DEFAULT_LIMIT)
     parser.add_argument(
         "--min-stars",
         type=parse_min_stars,
         default=DEFAULT_MIN_STARS,
+    )
+    parser.add_argument(
+        "--per-category",
+        type=parse_per_category,
+        default=DEFAULT_PER_CATEGORY,
     )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -482,6 +503,7 @@ def main():
         run_discovery(
             limit=args.limit,
             min_stars=args.min_stars,
+            per_category=args.per_category,
             dry_run=args.dry_run,
         )
     except Exception as error:
