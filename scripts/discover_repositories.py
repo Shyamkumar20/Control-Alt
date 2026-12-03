@@ -1,5 +1,4 @@
 import argparse
-import math
 import os
 import re
 import sys
@@ -16,62 +15,65 @@ from upload_to_supabase import create_supabase_client, upload_records
 load_dotenv()
 
 API_URL = "https://api.github.com/search/repositories"
-DEFAULT_START_AT = "2026-11-29T00:00:00Z"
-DEFAULT_END_AT = "2026-12-14T00:00:00Z"
-DEFAULT_LIMIT = 100
+DEFAULT_LIMIT = 10
+MAX_LIMIT = 100
+DEFAULT_MIN_STARS = 1000
 DATABASE_PAGE_SIZE = 1000
 MAX_PAGES_PER_QUERY = 3
 MAX_SEARCH_REQUESTS = 30
 
 SEARCH_QUERIES = {
     "productivity": [
-        "topic:productivity stars:>=20",
-        "topic:task-management stars:>=20",
+        "productivity",
+        "task-management",
     ],
     "developer-tools": [
-        "topic:developer-tools stars:>=20",
-        "topic:code-editor stars:>=20",
+        "developer-tools",
+        "code-editor",
     ],
     "security": [
-        "topic:security stars:>=20",
-        "topic:password-manager stars:>=20",
+        "security",
+        "password-manager",
     ],
     "design": [
-        "topic:design stars:>=20",
-        "topic:design-system stars:>=20",
+        "design",
+        "design-system",
     ],
     "devops": [
-        "topic:devops stars:>=20",
-        "topic:self-hosting stars:>=20",
+        "devops",
+        "self-hosting",
     ],
     "ai": [
-        "topic:machine-learning stars:>=20",
-        "topic:artificial-intelligence stars:>=20",
+        "machine-learning",
+        "artificial-intelligence",
     ],
     "music": [
-        "topic:music stars:>=10",
-        "topic:audio-processing stars:>=10",
-        "topic:music-streaming stars:>=10",
+        "music",
+        "audio-processing",
+        "music-streaming",
     ],
     "editing": [
-        "topic:video-editing stars:>=10",
-        "topic:image-editing stars:>=10",
-        "topic:subtitles stars:>=10",
+        "video-editing",
+        "image-editing",
+        "subtitles",
     ],
     "video": [
-        "topic:video-streaming stars:>=10",
-        "topic:live-streaming stars:>=10",
-        "topic:media-server stars:>=10",
+        "video-streaming",
+        "live-streaming",
+        "media-server",
     ],
 }
 
 KNOWN_TOPICS = {
-    match.group(1)
-    for queries in SEARCH_QUERIES.values()
-    for query in queries
-    for match in [re.search(r"topic:([a-z0-9-]+)", query)]
-    if match
+    topic for topics in SEARCH_QUERIES.values() for topic in topics
 }
+
+
+def build_search_query(topic, *, min_stars):
+    return (
+        f"topic:{topic} is:public stars:>={min_stars} "
+        "fork:false archived:false"
+    )
 
 
 class DiscoveryError(RuntimeError):
@@ -97,18 +99,22 @@ def parse_timestamp(value):
     return parsed.astimezone(timezone.utc)
 
 
-def parse_cli_timestamp(value):
-    parsed = parse_timestamp(value)
-    if parsed is None:
-        raise argparse.ArgumentTypeError("Use an ISO 8601 UTC timestamp")
-    return parsed
-
-
 def parse_limit(value):
     limit = int(value)
-    if not 1 <= limit <= DEFAULT_LIMIT:
-        raise argparse.ArgumentTypeError("Limit must be between 1 and 100")
+    if not 1 <= limit <= MAX_LIMIT:
+        raise argparse.ArgumentTypeError(
+            f"Limit must be between 1 and {MAX_LIMIT}"
+        )
     return limit
+
+
+def parse_min_stars(value):
+    stars = int(value)
+    if stars < 0 or stars > 1_000_000:
+        raise argparse.ArgumentTypeError(
+            "Minimum stars must be between 0 and 1000000"
+        )
+    return stars
 
 
 def normalize_https_url(value):
@@ -297,7 +303,7 @@ def load_existing_repositories(supabase):
         try:
             result = (
                 supabase.table("software")
-                .select("github_repo_id,full_name,fetched_at")
+                .select("github_repo_id,full_name")
                 .order("github_repo_id")
                 .range(start, start + DATABASE_PAGE_SIZE - 1)
                 .execute()
@@ -319,32 +325,13 @@ def load_existing_repositories(supabase):
     return rows
 
 
-def count_campaign_inserts(rows, *, start_at, end_at):
-    count = 0
-    for row in rows:
-        fetched_at = parse_timestamp(row.get("fetched_at"))
-        if fetched_at is not None and start_at <= fetched_at < end_at:
-            count += 1
-    return count
-
-
-def daily_target(now, *, start_at, end_at, remaining):
-    if remaining <= 0 or not start_at <= now < end_at:
-        return 0
-
-    total_days = max(1, math.ceil((end_at - start_at).total_seconds() / 86400))
-    elapsed_days = int((now - start_at).total_seconds() // 86400)
-    remaining_days = max(1, total_days - elapsed_days)
-    return min(remaining, math.ceil(remaining / remaining_days))
-
-
 def discover_repositories(
     searcher,
     existing_ids,
     existing_names,
     target,
     *,
-    start_at,
+    min_stars,
     now,
 ):
     if target <= 0:
@@ -354,22 +341,20 @@ def discover_repositories(
     seen_ids = set(existing_ids)
     seen_names = {name.casefold() for name in existing_names}
     request_count = 0
-    day_offset = (now.date() - start_at.date()).days
     categories = list(SEARCH_QUERIES)
-    rotation = day_offset % len(categories)
+    rotation = (now.isocalendar().week - 1) % len(categories)
     categories = categories[rotation:] + categories[:rotation]
 
-    for pass_index, category_quota in enumerate((1, target)):
+    for category_quota in (1, target):
         if len(selected) >= target or request_count >= MAX_SEARCH_REQUESTS:
             break
 
-        sort = "updated" if pass_index == 0 else "stars"
         for category in categories:
             if len(selected) >= target or request_count >= MAX_SEARCH_REQUESTS:
                 break
 
             found_in_pass = 0
-            for query in SEARCH_QUERIES[category]:
+            for topic in SEARCH_QUERIES[category]:
                 if (
                     len(selected) >= target
                     or found_in_pass >= category_quota
@@ -377,6 +362,7 @@ def discover_repositories(
                 ):
                     break
 
+                query = build_search_query(topic, min_stars=min_stars)
                 for page in range(1, MAX_PAGES_PER_QUERY + 1):
                     if (
                         len(selected) >= target
@@ -387,13 +373,13 @@ def discover_repositories(
 
                     request_count += 1
                     try:
-                        items = searcher.search(query, page=page, sort=sort)
+                        items = searcher.search(query, page=page, sort="stars")
                     except RateLimitError:
                         return selected
 
                     for repo in items:
                         record = normalize_repository(repo, fetched_at=now)
-                        if record is None:
+                        if record is None or record["stars"] < min_stars:
                             continue
 
                         repo_id = record["github_repo_id"]
@@ -416,12 +402,14 @@ def discover_repositories(
     return selected
 
 
-def run_discovery(*, start_at, end_at, limit, dry_run=False, now=None):
+def run_discovery(
+    *,
+    limit=DEFAULT_LIMIT,
+    min_stars=DEFAULT_MIN_STARS,
+    dry_run=False,
+    now=None,
+):
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-
-    if not start_at <= now < end_at:
-        print("Repository discovery campaign is not active")
-        return 0
 
     try:
         supabase = create_supabase_client()
@@ -429,18 +417,6 @@ def run_discovery(*, start_at, end_at, limit, dry_run=False, now=None):
         raise DiscoveryError("Supabase server credentials are not configured") from None
 
     rows = load_existing_repositories(supabase)
-    inserted = count_campaign_inserts(rows, start_at=start_at, end_at=end_at)
-    remaining = max(0, limit - inserted)
-    if remaining == 0:
-        print(f"Campaign limit reached: {inserted}/{limit} repositories")
-        return 0
-
-    target = daily_target(
-        now,
-        start_at=start_at,
-        end_at=end_at,
-        remaining=remaining,
-    )
     existing_ids = {row["github_repo_id"] for row in rows if "github_repo_id" in row}
     existing_names = {
         row["full_name"].casefold()
@@ -452,11 +428,14 @@ def run_discovery(*, start_at, end_at, limit, dry_run=False, now=None):
         searcher,
         existing_ids,
         existing_names,
-        target,
-        start_at=start_at,
+        limit,
+        min_stars=min_stars,
         now=now,
     )
-    records = [record for _, record in selected]
+    records = []
+    for category, record in selected:
+        record["category"] = category
+        records.append(record)
 
     if dry_run:
         print("Dry run: no database writes")
@@ -468,33 +447,41 @@ def run_discovery(*, start_at, end_at, limit, dry_run=False, now=None):
 
     category_counts = Counter(category for category, _ in selected)
     action = "Would add" if dry_run else "Added"
-    print(f"{action} {len(records)} repositories; campaign total {inserted + len(records)}/{limit}")
+    print(
+        f"{action} {len(records)} repositories "
+        f"(limit {limit}, min stars {min_stars})"
+    )
     if category_counts:
         print("Search categories: " + ", ".join(
             f"{category}={count}" for category, count in sorted(category_counts.items())
         ))
+    if dry_run:
+        for category, record in selected:
+            print(
+                f"  - {record['full_name']} "
+                f"({record['stars']} stars, {category})"
+            )
 
     return len(records)
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Add up to 100 categorized GitHub repositories during a 15-day campaign"
+        description="Add up to 10 public, highly starred GitHub repositories per run"
     )
-    parser.add_argument("--start-at", type=parse_cli_timestamp, default=parse_cli_timestamp(DEFAULT_START_AT))
-    parser.add_argument("--end-at", type=parse_cli_timestamp, default=parse_cli_timestamp(DEFAULT_END_AT))
     parser.add_argument("--limit", type=parse_limit, default=DEFAULT_LIMIT)
+    parser.add_argument(
+        "--min-stars",
+        type=parse_min_stars,
+        default=DEFAULT_MIN_STARS,
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    if args.end_at <= args.start_at:
-        parser.error("--end-at must be after --start-at")
-
     try:
         run_discovery(
-            start_at=args.start_at,
-            end_at=args.end_at,
             limit=args.limit,
+            min_stars=args.min_stars,
             dry_run=args.dry_run,
         )
     except Exception as error:

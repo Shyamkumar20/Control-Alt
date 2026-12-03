@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -9,7 +9,6 @@ from upload_to_supabase import upload_records
 
 UTC = timezone.utc
 START = datetime(2026, 11, 29, tzinfo=UTC)
-END = datetime(2026, 12, 14, tzinfo=UTC)
 
 
 def repository(repo_id, full_name, *, topics=None, homepage="https://example.com"):
@@ -23,7 +22,7 @@ def repository(repo_id, full_name, *, topics=None, homepage="https://example.com
         "license": {"spdx_id": "MIT"},
         "language": "Python",
         "topics": topics or ["music"],
-        "stargazers_count": 42,
+        "stargazers_count": 1500,
         "forks_count": 4,
         "open_issues_count": 2,
         "created_at": "2025-01-01T00:00:00Z",
@@ -68,7 +67,7 @@ class RepositoryNormalizationTests(unittest.TestCase):
         self.assertIsNone(record["homepage"])
         self.assertEqual(record["description"], "A plain text description.")
         self.assertEqual(record["topics"], ["music"])
-        self.assertEqual(record["stars"], 42)
+        self.assertEqual(record["stars"], 1500)
 
     def test_rejects_malformed_https_urls(self):
         self.assertIsNone(discovery.normalize_https_url("https://example.com:abc"))
@@ -91,70 +90,49 @@ class RepositoryNormalizationTests(unittest.TestCase):
         self.assertIsNone(record)
 
 
-class CampaignTests(unittest.TestCase):
-    def test_daily_budget_reaches_exactly_100_over_15_days(self):
-        inserted = 0
-        targets = []
-
-        for day in range(15):
-            now = START + timedelta(days=day, hours=6)
-            target = discovery.daily_target(
-                now,
-                start_at=START,
-                end_at=END,
-                remaining=100 - inserted,
-            )
-            targets.append(target)
-            inserted += target
-
-        self.assertEqual(inserted, 100)
-        self.assertLessEqual(max(targets), 8)
-
-    def test_campaign_is_inactive_outside_window(self):
-        self.assertEqual(
-            discovery.daily_target(
-                END,
-                start_at=START,
-                end_at=END,
-                remaining=100,
-            ),
-            0,
-        )
-        self.assertEqual(
-            discovery.daily_target(
-                START - timedelta(seconds=1),
-                start_at=START,
-                end_at=END,
-                remaining=100,
-            ),
-            0,
-        )
-
-    def test_campaign_count_uses_fetched_at_boundaries(self):
-        rows = [
-            {"fetched_at": "2026-11-28T23:59:59Z"},
-            {"fetched_at": "2026-11-29T00:00:00Z"},
-            {"fetched_at": "2026-12-13T23:59:59Z"},
-            {"fetched_at": "2026-12-14T00:00:00Z"},
-            {"fetched_at": None},
+class RunDiscoveryTests(unittest.TestCase):
+    def test_run_adds_at_most_limit_and_persists_category(self):
+        items = [
+            repository(repo_id, f"owner/repo-{repo_id}")
+            for repo_id in range(1, 21)
         ]
-        self.assertEqual(
-            discovery.count_campaign_inserts(rows, start_at=START, end_at=END),
-            2,
-        )
+        searcher = FakeSearcher(items)
 
-    @patch.object(discovery, "create_supabase_client")
-    def test_inactive_campaign_does_not_connect_to_database(self, create_client):
-        self.assertEqual(
-            discovery.run_discovery(
-                start_at=START,
-                end_at=END,
-                limit=100,
-                now=END,
-            ),
-            0,
-        )
-        create_client.assert_not_called()
+        with (
+            patch.object(discovery, "create_supabase_client", return_value=object()),
+            patch.object(discovery, "load_existing_repositories", return_value=[]),
+            patch.object(discovery, "GitHubSearcher", return_value=searcher),
+            patch.object(discovery, "upload_records") as upload,
+        ):
+            count = discovery.run_discovery(
+                limit=10,
+                min_stars=1000,
+                now=START,
+            )
+
+        self.assertEqual(count, 10)
+        records = upload.call_args[0][0]
+        self.assertEqual(len(records), 10)
+        self.assertTrue(all(record["category"] in discovery.SEARCH_QUERIES for record in records))
+
+    def test_dry_run_does_not_upload(self):
+        searcher = FakeSearcher([repository(1, "owner/repo")])
+
+        with (
+            patch.object(discovery, "create_supabase_client", return_value=object()),
+            patch.object(discovery, "load_existing_repositories", return_value=[]),
+            patch.object(discovery, "GitHubSearcher", return_value=searcher),
+            patch.object(discovery, "upload_records") as upload,
+        ):
+            count = discovery.run_discovery(
+                limit=10,
+                min_stars=1000,
+                dry_run=True,
+                now=START,
+            )
+
+        self.assertEqual(count, 1)
+        upload.assert_not_called()
 
 
 class UploadTests(unittest.TestCase):
@@ -191,8 +169,8 @@ class DiscoveryTests(unittest.TestCase):
             {1},
             {"owner/already-named"},
             2,
-            start_at=START,
-            now=START + timedelta(days=7, hours=6),
+            min_stars=1000,
+            now=datetime(2026, 12, 6, 6, tzinfo=UTC),
         )
 
         self.assertEqual(len(selected), 2)
@@ -201,8 +179,12 @@ class DiscoveryTests(unittest.TestCase):
             [3, 4],
         )
         self.assertEqual(len(searcher.requests), 2)
-        self.assertIn("topic:video-editing", searcher.requests[0][0])
-        self.assertIn("topic:video-streaming", searcher.requests[1][0])
+        self.assertTrue(
+            all("is:public" in request[0] for request in searcher.requests)
+        )
+        self.assertTrue(
+            all("stars:>=1000" in request[0] for request in searcher.requests)
+        )
 
     def test_stops_at_target_and_skips_duplicate_results(self):
         searcher = FakeSearcher([
@@ -217,12 +199,53 @@ class DiscoveryTests(unittest.TestCase):
             set(),
             set(),
             2,
-            start_at=START,
+            min_stars=1000,
             now=START,
         )
 
         self.assertEqual(len(selected), 2)
         self.assertEqual(len(searcher.requests), 2)
+
+    def test_queries_require_public_high_star_repositories(self):
+        searcher = FakeSearcher([repository(1, "owner/music")])
+
+        discovery.discover_repositories(
+            searcher,
+            set(),
+            set(),
+            1,
+            min_stars=1500,
+            now=START,
+        )
+
+        query = searcher.requests[0][0]
+        self.assertRegex(query, r"^topic:[a-z0-9-]+ ")
+        self.assertIn("is:public", query)
+        self.assertIn("stars:>=1500", query)
+        self.assertIn("fork:false", query)
+        self.assertIn("archived:false", query)
+
+    def test_skips_repositories_below_min_stars(self):
+        low_star = repository(1, "owner/low-star")
+        low_star["stargazers_count"] = 999
+        searcher = FakeSearcher([
+            low_star,
+            repository(2, "owner/high-star"),
+        ])
+
+        selected = discovery.discover_repositories(
+            searcher,
+            set(),
+            set(),
+            1,
+            min_stars=1000,
+            now=START,
+        )
+
+        self.assertEqual(
+            [record["github_repo_id"] for _, record in selected],
+            [2],
+        )
 
 
 if __name__ == "__main__":

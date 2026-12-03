@@ -2,8 +2,8 @@ name: Discover GitHub repositories
 
 on:
   schedule:
-    # Fifteen daily runs: 2026-11-29 through 2026-12-13 UTC.
-    - cron: "17 6 * * *"
+    # Weekly run: Mondays at 06:17 UTC.
+    - cron: "17 6 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: github-repository-discovery
@@ -43,18 +42,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            python -m scripts.discover_repositories --dry-run
+            python -m scripts.discover_repositories --limit 10 --min-stars 1000 --dry-run
           else
-            python -m scripts.discover_repositories
-          fi
-
-      - name: Disable completed campaign
-        if: github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CAMPAIGN_FINAL_DAY: "2026-12-13"
-        run: |
-          today="$(date -u +%F)"
-          if [ "$today" \> "$CAMPAIGN_FINAL_DAY" ] || [ "$today" = "$CAMPAIGN_FINAL_DAY" ]; then
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/discover-repositories.yml/disable"
+            python -m scripts.discover_repositories --limit 10 --min-stars 1000
           fi
